@@ -192,11 +192,9 @@ export function Footer({ onNavigate, showLargeCTA = false }: FooterProps) {
               <p className="type-small text-[#8AA08B]">
                 Also from Mosrika:{' '}
                 <a
-                  href="/my-story"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onNavigate('/my-story');
-                  }}
+                  href={STUDIO_INFO.ventures.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="text-[#F6F1E7] underline underline-offset-4 decoration-[#B89B5E]/60 hover:text-[#B89B5E]"
                 >
                   {STUDIO_INFO.ventures.name}

@@ -101,7 +101,7 @@ export const STUDIO_INFO = {
     line: 'TrendyDealsBD, home appliances that make daily life easier',
     description:
       'An independent online retail venture curating practical home appliances that make daily routines calmer and easier for households across Bangladesh.',
-    url: 'https://www.threads.net/@junainah5222',
+    url: 'https://trendydealsbd.com',
   },
   flipRoles: [
     'Web Developer',
@@ -370,6 +370,23 @@ export interface DesignShowcaseItem {
   imageSrc: string;
   alt: string;
   link?: string;
+}
+
+export interface PhotoPlate {
+  id: string;
+  plateNumber: string;
+  title: string;
+  category:
+    | 'Landscape'
+    | 'Water & Flow'
+    | 'Botanicals'
+    | 'Twilight & Light'
+    | 'Still Life'
+    | 'Field Life';
+  caption: string;
+  imageSrc: string;
+  alt: string;
+  aspect: 'portrait' | 'landscape' | 'tall';
 }
 
 export const DESIGN_COVERS: DesignShowcaseItem[] = [
@@ -1403,3 +1420,194 @@ export const TOOLS_I_USE = [
   'Figma',
   'Canva',
 ];
+
+export const PHOTOGRAPHY_PLATES: PhotoPlate[] = [
+  {
+    id: 'plate-01-morning-mist',
+    plateNumber: '01',
+    title: 'Morning Mist Over the Ridges',
+    category: 'Landscape',
+    caption:
+      'Ribbons of early morning cloud drifting between layered green hill ridges beneath a clear pale sky.',
+    imageSrc: '/assets/photography/IMG_7091_cafb3106.jpg',
+    alt: 'Layers of green mountain ridges veiled in soft morning mist beneath a pale blue sky',
+    aspect: 'portrait',
+  },
+  {
+    id: 'plate-02-lone-tree',
+    plateNumber: '02',
+    title: 'The Lone Ridge Tree',
+    category: 'Landscape',
+    caption:
+      'A solitary weathered tree silhouetted in sharp relief against cerulean sky and distant hill haze.',
+    imageSrc: '/assets/photography/IMG_7097_b169b93f.jpg',
+    alt: 'Bare sculpted tree standing on a grassy hilltop overlooking misty ridges and cerulean sky',
+    aspect: 'portrait',
+  },
+  {
+    id: 'plate-03-silk-waterfall',
+    plateNumber: '03',
+    title: 'Silk Over Limestone',
+    category: 'Water & Flow',
+    caption:
+      'A slow-shutter study turning stepped river cascades into smooth white silk beneath dense forest vines.',
+    imageSrc: '/assets/photography/IMG_6755_da5afe1d.jpg',
+    alt: 'Long-exposure photograph of a silky stepped waterfall surrounded by dense green jungle foliage',
+    aspect: 'portrait',
+  },
+  {
+    id: 'plate-04-whitewater-rapids',
+    plateNumber: '04',
+    title: 'Whitewater Current',
+    category: 'Water & Flow',
+    caption:
+      'Fast-shutter counterpart capturing every spray and crest as the river tumbles over dark stone ledges.',
+    imageSrc: '/assets/photography/IMG_6758_97519785.jpg',
+    alt: 'Crisp high-shutter capture of foaming whitewater rapids pouring over dark rocky river steps',
+    aspect: 'portrait',
+  },
+  {
+    id: 'plate-05-turquoise-river-boatmen',
+    plateNumber: '05',
+    title: 'Turquoise River Boatmen',
+    category: 'Field Life',
+    caption:
+      'Two river boatmen steadying a narrow wooden hull with bamboo poles across vivid mineral-blue water.',
+    imageSrc: '/assets/photography/IMG_3484_a50b6108.jpg',
+    alt: 'Two men in a wooden boat using bamboo poles along sunlit turquoise river water',
+    aspect: 'landscape',
+  },
+  {
+    id: 'plate-06-twin-water-lilies',
+    plateNumber: '06',
+    title: 'Twin Pink Water Lilies',
+    category: 'Botanicals',
+    caption:
+      'Two blooming pink water lilies casting crisp shadowed silhouettes across calm pond water.',
+    imageSrc: '/assets/photography/IMG_1346_0caf2432.jpg',
+    alt: 'Two bright pink water lilies rising out of still dark water alongside broad lily pads',
+    aspect: 'portrait',
+  },
+  {
+    id: 'plate-07-sun-dried-chilies',
+    plateNumber: '07',
+    title: 'Sun-Dried Red Chilies',
+    category: 'Still Life',
+    caption:
+      'An overhead harvest study of freshly spread crimson and orange chilies catching afternoon sunlight.',
+    imageSrc: '/assets/photography/IMG_7116_5a66c01b.jpg',
+    alt: 'Dense overhead pattern of bright red and orange chilies drying in warm sunlight',
+    aspect: 'portrait',
+  },
+  {
+    id: 'plate-08-reed-low-sun',
+    plateNumber: '08',
+    title: 'Reed Against the Low Sun',
+    category: 'Twilight & Light',
+    caption:
+      'A slender wild grass plume catching the rim of amber light just as the sun touches the hill ridge.',
+    imageSrc: '/assets/photography/IMG_6942_b05ac0c2.jpg',
+    alt: 'Delicate wild grass panicle silhouetted directly against a glowing orange sunset',
+    aspect: 'portrait',
+  },
+  {
+    id: 'plate-09-towers-at-dusk',
+    plateNumber: '09',
+    title: 'Towers at Dusk',
+    category: 'Twilight & Light',
+    caption:
+      'Twin transmission pylons reflected over golden river ripples, framed from the bow of a wooden boat.',
+    imageSrc: '/assets/photography/IMG_4750_7c5284e4.jpg',
+    alt: 'Two steel transmission towers standing in sunlit river water viewed past a dark wooden boat bow at sunset',
+    aspect: 'tall',
+  },
+  {
+    id: 'plate-10-tide-silver-sky',
+    plateNumber: '10',
+    title: 'Tide Under Silver Sky',
+    category: 'Water & Flow',
+    caption:
+      'Liquid pewter and warm gold specular light across rolling evening surf near the shore.',
+    imageSrc: '/assets/photography/IMG_2581_9a2ea7f9.jpg',
+    alt: 'Rolling ocean waves gleaming with silver-gold afternoon reflections under a muted grey sky',
+    aspect: 'portrait',
+  },
+  {
+    id: 'plate-11-stems-amber-dusk',
+    plateNumber: '11',
+    title: 'Stems in Amber Dusk',
+    category: 'Twilight & Light',
+    caption:
+      'Soft-focus twilight horizon behind quiet dark leaf silhouettes swaying at the edge of evening.',
+    imageSrc: '/assets/photography/IMG_5365_53b0cade.jpg',
+    alt: 'Slender botanical stems and leaves silhouetted cleanly against an apricot evening sky',
+    aspect: 'portrait',
+  },
+  {
+    id: 'plate-12-rooftop-perch',
+    plateNumber: '12',
+    title: 'Rooftop Perch',
+    category: 'Twilight & Light',
+    caption:
+      'Evening pigeons settled quietly along a wire rooftop perch against layered ochre clouds.',
+    imageSrc: '/assets/photography/IMG_4714_80d146b3.jpg',
+    alt: 'Silhouette of pigeons resting on a tall rooftop frame against a warm amber sunset sky',
+    aspect: 'portrait',
+  },
+  {
+    id: 'plate-13-coral-evening-silhouette',
+    plateNumber: '13',
+    title: 'Coral Evening Silhouette',
+    category: 'Twilight & Light',
+    caption:
+      'Gnarled branches reaching into a deep coral-and-apricot sunset over quiet neighborhood rooftops.',
+    imageSrc: '/assets/photography/IMG_4694_deb2e3ae.jpg',
+    alt: 'Twisted bare tree branches silhouetted against a glowing coral and gold sunset',
+    aspect: 'portrait',
+  },
+  {
+    id: 'plate-14-new-fern-frond',
+    plateNumber: '14',
+    title: 'New Fern Frond',
+    category: 'Botanicals',
+    caption:
+      'Fresh emerald leaves unfurling close to ochre earth and dry forest grass after rain.',
+    imageSrc: '/assets/photography/IMG_1752_48510bc9.jpg',
+    alt: 'Bright green young fern frond emerging against warm reddish soil and dry grass',
+    aspect: 'portrait',
+  },
+  {
+    id: 'plate-15-hibiscus-path',
+    plateNumber: '15',
+    title: 'Hibiscus by the Path',
+    category: 'Botanicals',
+    caption:
+      'A deep red hibiscus bloom bending gently above a sandy rural lane under soft overcast light.',
+    imageSrc: '/assets/photography/IMG_4757_7cab416e.jpg',
+    alt: 'Crimson hibiscus flower in sharp focus along a tree-lined dirt path under soft daylight',
+    aspect: 'tall',
+  },
+  {
+    id: 'plate-16-coastal-palm-signpost',
+    plateNumber: '16',
+    title: 'Coastal Palm Signpost',
+    category: 'Landscape',
+    caption:
+      'Hand-lettered wooden boards weathered by salt air along a sandy shoreline palm.',
+    imageSrc: '/assets/photography/IMG_4725_ddd22e4b.jpg',
+    alt: 'Four weathered wooden beach signs reading SAND, RELAX, SURF, and BEACH nailed to a coastal palm trunk',
+    aspect: 'portrait',
+  },
+  {
+    id: 'plate-17-afternoon-matcha-sunflower',
+    plateNumber: '17',
+    title: 'Afternoon Matcha & Sunflower',
+    category: 'Still Life',
+    caption:
+      'A quiet faceless study of woven pink-and-ivory fabric, warm brick light, iced matcha, and a single sunflower.',
+    imageSrc: '/assets/photography/IMG_6446_eef00861.jpg',
+    alt: 'Faceless still life with a textured pink-and-ivory handbag, a bright sunflower stem, and an iced matcha drink in warm afternoon light',
+    aspect: 'portrait',
+  },
+];
+

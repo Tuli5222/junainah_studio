@@ -89,18 +89,49 @@ export function ContactPage() {
         }),
       });
 
+      const data = (await response.json().catch(() => null)) as {
+        ok?: boolean;
+        error?: string;
+        clientDeliveryRequired?: boolean;
+        formToken?: string;
+      } | null;
+
       if (!response.ok) {
-        let serverMessage = '! Could not send your message right now. Please try again shortly.';
-        try {
-          const data = (await response.json()) as { error?: string };
-          if (typeof data?.error === 'string' && data.error.trim()) {
-            serverMessage = data.error;
-          }
-        } catch {
-          // Use generic message
-        }
+        const serverMessage =
+          typeof data?.error === 'string' && data.error.trim()
+            ? data.error
+            : '! Could not send your message right now. Please try again shortly.';
         setErrors({ submit: serverMessage });
         return;
+      }
+
+      if (data?.clientDeliveryRequired && data.formToken) {
+        const w3fResponse = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: data.formToken,
+            name: cleanName,
+            email: cleanEmail,
+            subject: `Junainah Studio Inquiry: ${cleanNeed}`,
+            message: `Need: ${cleanNeed}\n\n${cleanMessage}`,
+          }),
+        });
+
+        const w3fData = (await w3fResponse.json().catch(() => null)) as {
+          success?: boolean;
+          message?: string;
+        } | null;
+
+        if (!w3fResponse.ok || w3fData?.success !== true) {
+          setErrors({
+            submit: `! Could not deliver your message right now. Please email ${STUDIO_INFO.email} directly.`,
+          });
+          return;
+        }
       }
 
       setSubmitted(true);

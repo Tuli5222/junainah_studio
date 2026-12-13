@@ -163,8 +163,27 @@ export function AllWorkPage({ onNavigate }: AllWorkPageProps) {
                 </div>
 
                 <div className="mt-8 pt-6 border-t border-[#8B8F87]/35">
-                  <p className="type-label text-[#4A6652] mb-2">Microstock &amp; licensing</p>
+                  <p className="type-label text-[#4A6652] mb-2">Photography &amp; licensing</p>
                   <div className="divide-y divide-[#8B8F87]/25">
+                    <div className="py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      <div className="max-w-2xl">
+                        <div className="flex items-center gap-2 text-[13px] text-[#5A5E57]">
+                          <span className="font-mono tabular-nums text-[#7D6226]">17 Plates</span>
+                          <span aria-hidden="true">·</span>
+                          <span>Natural Light &amp; Field Studies</span>
+                        </div>
+                        <h3 className="type-h3 text-[#1E2A24] mt-1">Selected Photographs</h3>
+                        <p className="type-small text-[#5A5E57] mt-1">
+                          Curated field studies spanning misty hill ridges, waterfalls, river
+                          boatmen, botanical blooms, and dusk skylines.
+                        </p>
+                      </div>
+                      <div className="shrink-0">
+                        <EditorialLink onClick={() => onNavigate('/design')}>
+                          Open Photography gallery
+                        </EditorialLink>
+                      </div>
+                    </div>
                     {MICROSTOCK_PLATFORMS.map((platform) => (
                       <div
                         key={platform.id}

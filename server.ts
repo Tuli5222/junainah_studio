@@ -61,8 +61,35 @@ function sanitizeText(input: unknown, maxLength: number): string {
     .slice(0, maxLength);
 }
 
+const ROUTE_PATH_PATTERN = /^\/[a-z0-9\-\/]{0,100}$/i;
+const analyticsRateBuckets = new Map<string, number[]>();
+const pageviewCounts = new Map<string, number>();
+
+function isAnalyticsRateLimited(ipKey: string): boolean {
+  const now = Date.now();
+  const windowStart = now - 60_000;
+  const recent = (analyticsRateBuckets.get(ipKey) ?? []).filter((ts) => ts > windowStart);
+  if (recent.length >= 60) {
+    analyticsRateBuckets.set(ipKey, recent);
+    return true;
+  }
+  recent.push(now);
+  analyticsRateBuckets.set(ipKey, recent);
+  if (analyticsRateBuckets.size > 2000) {
+    for (const [key, timestamps] of analyticsRateBuckets.entries()) {
+      if (timestamps.every((ts) => ts <= windowStart)) {
+        analyticsRateBuckets.delete(key);
+      }
+    }
+  }
+  return false;
+}
+
 function getAllowedOrigins(req: Request): Set<string> {
-  const origins = new Set<string>();
+  const origins = new Set<string>([
+    'https://junainahstudio.store',
+    'https://www.junainahstudio.store',
+  ]);
   const host = req.get('x-forwarded-host') || req.get('host');
   const proto = req.get('x-forwarded-proto') || req.protocol || 'https';
   if (host) {
@@ -90,8 +117,8 @@ async function createApp() {
   // Security headers across all responses (intentionally omitting X-Frame-Options for AI Studio preview iframe compatibility)
   app.use((_req: Request, res: Response, next: NextFunction) => {
     const scriptSrc = isProduction
-      ? "script-src 'self'"
-      : "script-src 'self' 'unsafe-inline' 'unsafe-eval'";
+      ? "script-src 'self' https://www.googletagmanager.com"
+      : "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com";
 
     res.setHeader(
       'Content-Security-Policy',
@@ -100,8 +127,8 @@ async function createApp() {
         scriptSrc,
         "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
         "font-src 'self' https://fonts.gstatic.com data:",
-        "img-src 'self' data: blob:",
-        "connect-src 'self'",
+        "img-src 'self' data: blob: https://www.google-analytics.com",
+        "connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://region1.google-analytics.com https://www.googletagmanager.com",
         "object-src 'none'",
         "base-uri 'self'",
         "form-action 'self'",
@@ -113,6 +140,27 @@ async function createApp() {
     res.setHeader('Cross-Origin-Opener-Policy', 'same-origin');
     if (isProduction) {
       res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+    }
+    next();
+  });
+
+  // Block hidden dotfiles (.env, .git, etc.) and common admin/debug scanner probes before static/SPA fallbacks
+  app.use((req: Request, res: Response, next: NextFunction) => {
+    const segments = req.path.split('/').filter(Boolean);
+    const hasHiddenSegment = segments.some((seg) => seg.startsWith('.') && seg !== '.well-known');
+    const lowerPath = req.path.toLowerCase();
+    const isBlockedProbe =
+      lowerPath === '/admin' ||
+      lowerPath.startsWith('/admin/') ||
+      lowerPath.startsWith('/wp-admin') ||
+      lowerPath.startsWith('/wp-login') ||
+      lowerPath.startsWith('/phpmyadmin') ||
+      lowerPath === '/debug' ||
+      lowerPath.startsWith('/debug/');
+
+    if (hasHiddenSegment || isBlockedProbe) {
+      res.status(404).type('text/plain').send('Not found');
+      return;
     }
     next();
   });
@@ -143,7 +191,39 @@ async function createApp() {
 
   app.use(express.json({ limit: '16kb' }));
 
+  // Privacy-safe first-party SPA pageview beacon (no cookies, no IP or user-agent retention)
+  app.post('/api/analytics/pageview', (req: Request, res: Response) => {
+    const clientIp = req.ip || req.socket.remoteAddress || 'unknown';
+    if (isAnalyticsRateLimited(clientIp)) {
+      res.status(429).end();
+      return;
+    }
+
+    const body = req.body;
+    const rawPath =
+      body && typeof body === 'object' && !Array.isArray(body) && typeof body.path === 'string'
+        ? body.path.trim()
+        : '';
+
+    if (!rawPath || !ROUTE_PATH_PATTERN.test(rawPath)) {
+      res.status(400).end();
+      return;
+    }
+
+    const normalized = rawPath.toLowerCase();
+    pageviewCounts.set(normalized, (pageviewCounts.get(normalized) ?? 0) + 1);
+    res.status(204).end();
+  });
+
   app.post('/api/contact', async (req: Request, res: Response) => {
+    // Require browser fetch header or validated Origin/Referer to stop automated token scraping
+    const hasFetchHeader = req.get('x-requested-with') === 'fetch';
+    const hasOrigin = Boolean(req.get('origin') || req.get('referer'));
+    if (!hasFetchHeader && !hasOrigin) {
+      res.status(403).json({ error: 'Invalid client request.' });
+      return;
+    }
+
     const body = req.body;
     if (!body || typeof body !== 'object' || Array.isArray(body)) {
       res.status(400).json({ error: 'Invalid request body.' });
@@ -189,39 +269,66 @@ async function createApp() {
     }
 
     const web3FormsKey = process.env.WEB3FORMS_ACCESS_KEY?.trim();
-    if (web3FormsKey) {
-      try {
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 8000);
-        const upstream = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          signal: controller.signal,
-          body: JSON.stringify({
-            access_key: web3FormsKey,
-            name,
-            email,
-            subject: `Junainah Studio Inquiry: ${need}`,
-            message: `Need: ${need}\n\n${message}`,
-          }),
-        });
-        clearTimeout(timeout);
+    if (!web3FormsKey) {
+      res.status(503).json({
+        error:
+          'Contact form email delivery is not configured yet. Please email hello@junainahstudio.store directly.',
+      });
+      return;
+    }
 
-        if (!upstream.ok) {
-          res.status(502).json({
-            error: 'Could not deliver the message right now. Please email hello@junainahstudio.store directly.',
-          });
-          return;
-        }
-      } catch {
-        res.status(502).json({
-          error: 'Could not deliver the message right now. Please email hello@junainahstudio.store directly.',
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 8000);
+      const upstream = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        signal: controller.signal,
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          name,
+          email,
+          subject: `Junainah Studio Inquiry: ${need}`,
+          message: `Need: ${need}\n\n${message}`,
+        }),
+      });
+      clearTimeout(timeout);
+
+      const upstreamData = (await upstream.json().catch(() => null)) as
+        | { success?: boolean; message?: string }
+        | null;
+
+      if (upstream.ok && upstreamData?.success === true) {
+        res.status(200).json({ ok: true });
+        return;
+      }
+
+      // Web3Forms free tier blocks server-side IPs with HTTP 403 and requires client-side submission
+      if (
+        upstream.status === 403 ||
+        (typeof upstreamData?.message === 'string' &&
+          upstreamData.message.toLowerCase().includes('client side'))
+      ) {
+        res.status(200).json({
+          ok: false,
+          clientDeliveryRequired: true,
+          formToken: web3FormsKey,
         });
         return;
       }
-    }
 
-    res.status(200).json({ ok: true });
+      res.status(502).json({
+        error:
+          'Could not deliver the message right now. Please email hello@junainahstudio.store directly.',
+      });
+      return;
+    } catch {
+      res.status(502).json({
+        error:
+          'Could not deliver the message right now. Please email hello@junainahstudio.store directly.',
+      });
+      return;
+    }
   });
 
   // Block unknown /api/* probes from falling through to SPA HTML
@@ -236,6 +343,9 @@ async function createApp() {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {
+    const publicDir = path.resolve(__dirname, 'public');
+    app.use(express.static(publicDir, { dotfiles: 'deny', index: false }));
+
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },

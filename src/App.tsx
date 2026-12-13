@@ -3,6 +3,7 @@ import { Footer } from './components/layout/Footer';
 import { TopBar } from './components/layout/TopBar';
 import { PullCord } from './components/ui/PullCord';
 import type { PageRoute } from './data/studioContent';
+import { initAnalytics, trackPageView, updateDocumentSeo } from './lib/analytics';
 import { AllWorkPage } from './pages/AllWorkPage';
 import { CaseStudyPage } from './pages/CaseStudyPage';
 import { ContactPage } from './pages/ContactPage';
@@ -27,6 +28,15 @@ function getInitialRoute(): PageRoute {
 
 export default function App() {
   const [route, setRoute] = useState<PageRoute>(getInitialRoute);
+
+  useEffect(() => {
+    initAnalytics();
+  }, []);
+
+  useEffect(() => {
+    updateDocumentSeo(route);
+    trackPageView(route);
+  }, [route]);
 
   useEffect(() => {
     const onPopState = () => {
