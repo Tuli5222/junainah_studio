@@ -1,7 +1,7 @@
-import { Camera } from 'lucide-react';
+import { ArrowUpRight, Camera } from 'lucide-react';
 import { ClosingCTA } from '../components/sections/ClosingCTA';
 import { BackToDoorsButton, EditorialLink, HeaderBand } from '../components/ui/Buttons';
-import { DESIGN_COVERS, type PageRoute } from '../data/studioContent';
+import { DESIGN_COVERS, MICROSTOCK_PLATFORMS, type PageRoute } from '../data/studioContent';
 
 interface DesignPageProps {
   onNavigate: (route: PageRoute) => void;
@@ -35,7 +35,7 @@ export function DesignPage({ onNavigate }: DesignPageProps) {
               { title: 'Ebook covers', desc: 'Clean typographic covers built for digital shops and print.' },
               { title: 'Brand identity', desc: 'Quiet color systems, monograms, and editorial web direction.' },
               { title: 'Templates', desc: 'Structured planners and Notion/PDF toolkits ready for everyday use.' },
-              { title: 'Photographs', desc: 'Natural light studies and quiet scenes without intrusive staging.' },
+              { title: 'Photographs', desc: 'Natural light studies, quiet scenes, and licensed stock imagery.' },
             ].map((item) => (
               <div key={item.title} className="bg-[#EDE6D8] rounded-[8px] p-6">
                 <h2 className="type-h3 text-[#1E2A24]">{item.title}</h2>
@@ -89,7 +89,68 @@ export function DesignPage({ onNavigate }: DesignPageProps) {
         </div>
       </section>
 
-      {/* Section 4: Photography placeholder gallery */}
+      {/* Section 4: Microstock Contributor Portfolios (Deep Forest Charcoal) */}
+      <section
+        id="microstock"
+        className="bg-[#1E2A24] text-[#F6F1E7] py-16 md:py-24 border-t border-[#8AA08B]/15"
+      >
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 md:mb-12">
+            <div>
+              <p className="type-label text-[#B89B5E] mb-2">Stock &amp; licensing</p>
+              <h2 className="type-h2 text-[#F6F1E7] text-balance">Microstock contributor</h2>
+              <p className="type-body text-[#EDE6D8]/80 mt-3 max-w-xl">
+                I also contribute royalty-free photography, vector graphics, and editorial assets
+                across four international stock marketplaces.
+              </p>
+            </div>
+            <p className="type-label text-[#8AA08B] shrink-0">
+              4 Agencies · Commercial Licensing
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {MICROSTOCK_PLATFORMS.map((platform) => (
+              <a
+                key={platform.id}
+                href={platform.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group bg-[#131C17] rounded-[12px] border border-[#8AA08B]/20 hover:border-[#B89B5E]/60 p-6 md:p-8 flex flex-col justify-between transition-all duration-200 hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-[#B89B5E] focus-visible:outline-offset-2"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="type-label text-[#B89B5E] tabular-nums">
+                      {platform.index} · {platform.focus}
+                    </span>
+                    <ArrowUpRight
+                      className="w-5 h-5 text-[#8AA08B] group-hover:text-[#B89B5E] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <h3 className="font-serif font-medium text-[26px] leading-[32px] text-[#F6F1E7] mt-5">
+                    {platform.name}
+                  </h3>
+                  <p className="type-small text-[#EDE6D8]/80 mt-2.5 max-w-[46ch]">
+                    {platform.description}
+                  </p>
+                </div>
+
+                <div className="mt-6 pt-4 border-t border-[#8AA08B]/15 flex items-center justify-between gap-4">
+                  <span className="font-mono text-[12px] tracking-[0.04em] text-[#8AA08B] truncate">
+                    {platform.handle}
+                  </span>
+                  <span className="text-[14px] font-medium text-[#F6F1E7] underline underline-offset-4 decoration-[#B89B5E]/70 group-hover:text-[#B89B5E] transition-colors whitespace-nowrap shrink-0">
+                    View portfolio
+                  </span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Section 5: Photography placeholder gallery */}
       <section className="bg-[#EDE6D8] py-16 md:py-24">
         <div className="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">

@@ -411,6 +411,59 @@ export const DESIGN_COVERS: DesignShowcaseItem[] = [
   },
 ];
 
+export interface MicrostockPlatform {
+  id: string;
+  index: string;
+  name: string;
+  focus: string;
+  description: string;
+  handle: string;
+  url: string;
+}
+
+export const MICROSTOCK_PLATFORMS: MicrostockPlatform[] = [
+  {
+    id: 'adobe-stock',
+    index: '01',
+    name: 'Adobe Stock',
+    focus: 'Photography · Vectors · Design Assets',
+    description:
+      'Royalty-free photographs, clean vector graphics, and editorial backgrounds curated for Creative Cloud workflows.',
+    handle: 'MosrikaMomin',
+    url: 'https://stock.adobe.com/contributor/212785412/MosrikaMomin',
+  },
+  {
+    id: 'shutterstock',
+    index: '02',
+    name: 'Shutterstock',
+    focus: 'Commercial Stock · Illustrations',
+    description:
+      'Commercial photography and scalable visual assets licensed for digital campaigns, publications, and web projects.',
+    handle: 'MosrikaMomin',
+    url: 'https://www.shutterstock.com/g/MosrikaMomin',
+  },
+  {
+    id: 'vecteezy',
+    index: '03',
+    name: 'Vecteezy',
+    focus: 'Vectors · Templates · Graphics',
+    description:
+      'Editable vector illustrations, decorative elements, and graphic templates ready for print and digital design.',
+    handle: 'Contributor Profile',
+    url: 'https://www.vecteezy.com/members/114886370963563060990',
+  },
+  {
+    id: 'dreamstime',
+    index: '04',
+    name: 'Dreamstime',
+    focus: 'Royalty-Free Media · Stock Photos',
+    description:
+      'Authentic natural-light scenes, minimalist flat lays, and creative media licensed for editorial and commercial use.',
+    handle: 'tuli5222',
+    url: 'https://www.dreamstime.com/tuli5222_info',
+  },
+];
+
 export const POEMS: PoemItem[] = [
   {
     slug: 'the-person-you-sing-for',
@@ -1197,13 +1250,113 @@ export const NOTES: NoteItem[] = [
   },
   {
     slug: 'why-four-doors-instead-of-a-resume',
-    title: 'Why four doors instead of a resume',
+    title: 'Why Four Doors Instead of a Resume',
     date: '2026-12-01',
     summary:
-      'Structuring a multi-disciplinary studio around chapters—Development, Design, Writing, and Shop—without losing clarity.',
+      'Structuring Junainah Studio around four chapters—Development, Design & Photography, Writing, and Shop—instead of a single traditional resume.',
     body: [
-      'Working across code, brand design, photography, and poetry can easily look scattered if everything is stacked into one long timeline. A visitor hiring a web developer wants proof of live software first.',
-      'Organizing Junainah Studio behind four doors gives each chapter its own room while letting visitors switch straight to a plain project index whenever they prefer speed over atmosphere.',
+      'A resume usually begins with a familiar question: What do you do?',
+    ],
+    blocks: [
+      {
+        type: 'p',
+        text: 'A resume usually begins with a familiar question: What do you do?',
+      },
+      {
+        type: 'p',
+        text: 'It expects a title, a list of skills, a few experiences, and perhaps a collection of achievements arranged in chronological order. There is nothing wrong with that format. It is useful, practical, and often necessary.',
+      },
+      {
+        type: 'p',
+        text: "But when I started building Junainah Studio, I felt that a traditional resume couldn't quite show the full picture.",
+      },
+      {
+        type: 'p',
+        text: 'My work doesn\'t fit neatly under one title. I build websites and web applications, explore visual design, take photographs, write poetry, and create digital products. These interests may seem different at first, but they are all connected by the same curiosity: the desire to make something meaningful.',
+      },
+      {
+        type: 'p',
+        text: "I didn't want visitors to see a long list of things I can do. I wanted them to experience the different sides of what I create.",
+      },
+      { type: 'p', text: 'So I chose four doors.' },
+      { type: 'h2', text: 'Four ways into my work' },
+      {
+        type: 'p',
+        text: 'Each door represents a different part of my creative practice.',
+      },
+      { type: 'h3', text: '01 — Development' },
+      {
+        type: 'p',
+        text: 'This is where ideas become functional experiences. It includes websites, front-end projects, web applications, and AI-powered tools. I enjoy the process of turning a problem into something people can actually use — from planning the interface to writing the code that brings it to life.',
+      },
+      { type: 'h3', text: '02 — Design & Photography' },
+      {
+        type: 'p',
+        text: 'This door is about visual communication. It brings together ebook covers, brand identity, templates, and photography. I enjoy working with typography, composition, color, and small details that give a visual idea its character.',
+      },
+      { type: 'h3', text: '03 — Writing' },
+      {
+        type: 'p',
+        text: 'Not everything I create needs to be functional or commercial. Some things are simply meant to be expressed. This space is for my poems and notes — a quieter side of the studio where I can explore thoughts, language, and observations without needing to turn everything into a product.',
+      },
+      { type: 'h3', text: '04 — Shop' },
+      {
+        type: 'p',
+        text: 'This is where ideas become things people can take with them. It includes digital products such as ebooks, planners, and books. I see this as another form of creativity: understanding a need, organizing information, and designing something useful and enjoyable to use.',
+      },
+      { type: 'h2', text: 'Why doors?' },
+      {
+        type: 'p',
+        text: 'A door is an invitation. You can choose which one to open, where to begin, and how far you want to explore.',
+      },
+      {
+        type: 'p',
+        text: 'That idea felt more natural to me than placing every project under a single professional heading. It gives each discipline its own space while allowing them to belong to the same studio.',
+      },
+      {
+        type: 'p',
+        text: 'The four doors also reflect something I believe about creative work: people are rarely just one thing. Skills overlap. Interests evolve. A developer can be a photographer; a designer can be a writer; a person who enjoys making things can also enjoy building a business around them.',
+      },
+      {
+        type: 'p',
+        text: "I didn't want to hide those connections just to make my work look more conventional.",
+      },
+      { type: 'h2', text: 'A portfolio should feel like an introduction' },
+      {
+        type: 'p',
+        text: 'Junainah Studio is not intended to be a replacement for every traditional professional document. There are moments when a resume is exactly what is needed.',
+      },
+      { type: 'p', text: 'This is something different.' },
+      {
+        type: 'p',
+        text: 'I wanted to build a place where someone could understand not only what I have made, but also how I think, what I enjoy exploring, and the kinds of things I want to make next.',
+      },
+      {
+        type: 'p',
+        text: 'The design follows that same idea. The four doors sit together as chapters of one studio, with their own identities but a shared visual language. Visitors can explore a specific discipline or step back and see the wider collection of work.',
+      },
+      { type: 'h2', text: 'More than four categories' },
+      {
+        type: 'p',
+        text: 'The four doors are not meant to define the limits of what I can do. They are simply a starting point.',
+      },
+      {
+        type: 'p',
+        text: "My interests will change, new projects will happen, and some ideas will lead somewhere I haven't imagined yet. The studio should have room to grow with them.",
+      },
+      {
+        type: 'p',
+        text: 'I could have made another resume-style portfolio. Instead, I built an experience that feels closer to how I see myself: curious, multidisciplinary, and always learning.',
+      },
+      {
+        type: 'p',
+        text: 'Four doors. Four chapters. One evolving studio.',
+        emphasis: true,
+      },
+      {
+        type: 'p',
+        text: 'Welcome to Junainah Studio.',
+      },
     ],
   },
 ];

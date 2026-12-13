@@ -4,6 +4,7 @@ import { StoryTimeline } from '../components/sections/StoryTimeline';
 import { EditorialLink, HeaderBand } from '../components/ui/Buttons';
 import {
   ABOUT_PARAGRAPHS,
+  MICROSTOCK_PLATFORMS,
   STUDIO_INFO,
   TOOLS_I_USE,
   type PageRoute,
@@ -98,16 +99,18 @@ export function MyStoryPage({ onNavigate }: MyStoryPageProps) {
         </div>
       </section>
 
-      {/* Section 6: Ventures (TrendyDealsBD) */}
+      {/* Section 6: Ventures & Microstock */}
       <section className="bg-[#F6F1E7] py-16 md:py-20">
-        <div className="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-12">
-          <div className="max-w-2xl bg-[#EDE6D8] rounded-[12px] p-6 md:p-8 border border-[#8B8F87]/25">
-            <span className="type-label text-[#7D6226]">Ventures</span>
-            <h2 className="type-h3 text-[#1E2A24] mt-2">{STUDIO_INFO.ventures.name}</h2>
-            <p className="type-small text-[#5A5E57] mt-2">
-              {STUDIO_INFO.ventures.description}
-            </p>
-            <div className="mt-4">
+        <div className="max-w-[1200px] mx-auto px-5 md:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <div className="bg-[#EDE6D8] rounded-[12px] p-6 md:p-8 border border-[#8B8F87]/25 flex flex-col justify-between">
+            <div>
+              <span className="type-label text-[#7D6226]">Ventures</span>
+              <h2 className="type-h3 text-[#1E2A24] mt-2">{STUDIO_INFO.ventures.name}</h2>
+              <p className="type-small text-[#5A5E57] mt-2">
+                {STUDIO_INFO.ventures.description}
+              </p>
+            </div>
+            <div className="mt-6 pt-4 border-t border-[#8B8F87]/20">
               <EditorialLink
                 href={STUDIO_INFO.ventures.url}
                 target="_blank"
@@ -115,6 +118,30 @@ export function MyStoryPage({ onNavigate }: MyStoryPageProps) {
               >
                 Visit {STUDIO_INFO.ventures.name}
               </EditorialLink>
+            </div>
+          </div>
+
+          <div className="bg-[#EDE6D8] rounded-[12px] p-6 md:p-8 border border-[#8B8F87]/25 flex flex-col justify-between">
+            <div>
+              <span className="type-label text-[#4A6652]">Stock &amp; licensing</span>
+              <h2 className="type-h3 text-[#1E2A24] mt-2">Microstock contributor</h2>
+              <p className="type-small text-[#5A5E57] mt-2">
+                Royalty-free photographs, vector illustrations, and editorial assets published for
+                commercial licensing across four stock agencies.
+              </p>
+            </div>
+            <div className="mt-6 pt-4 border-t border-[#8B8F87]/20 flex flex-wrap items-center gap-x-5 gap-y-2">
+              {MICROSTOCK_PLATFORMS.map((platform) => (
+                <EditorialLink
+                  key={platform.id}
+                  href={platform.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[15px]"
+                >
+                  {platform.name}
+                </EditorialLink>
+              ))}
             </div>
           </div>
         </div>
